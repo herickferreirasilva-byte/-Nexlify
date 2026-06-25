@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexlify Tech • Sistema de Cadastro de Produtos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-cube"></i></div>
+                <span class="logo-text">Nexlify</span>
+            </div>
+            <div class="header-title">
+                <h1>Projeto Integrador</h1>
+                <p class="subtitle">Sistema de Cadastro de Produtos</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#cadastro"><i class="fas fa-edit"></i> <span>Cadastrar</span></a></li>
+                    <li><a href="#produtos"><i class="fas fa-table"></i> <span>Produtos</span></a></li>
+                </ul>
+                <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- FORMULÁRIO -->
+        <section id="cadastro">
+            <div class="section-header">
+                <h2><i class="fas fa-plus-circle"></i> Cadastrar Novo Produto</h2>
+                <p>Preencha os dados abaixo para adicionar um produto ao sistema</p>
+            </div>
+
+            <article class="form-card">
+                <form id="productForm" novalidate>
+                    <fieldset>
+                        <legend>Dados do Produto</legend>
+                        
+                        <div class="form-group">
+                            <label for="nome"><i class="fas fa-tag"></i> Nome do Produto</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-box input-icon"></i>
+                                <input type="text" id="nome" name="nome" placeholder="Ex: Notebook Dell XPS 15" required maxlength="100">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="categoria"><i class="fas fa-tags"></i> Categoria</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-list input-icon"></i>
+                                    <select id="categoria" name="categoria" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="Eletrônicos">Eletrônicos</option>
+                                        <option value="Alimentos">Alimentos</option>
+                                        <option value="Vestuário">Vestuário</option>
+                                        <option value="Móveis">Móveis</option>
+                                        <option value="Papelaria">Papelaria</option>
+                                        <option value="Esportes">Esportes</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="quantidade"><i class="fas fa-sort-numeric-down"></i> Quantidade</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-boxes input-icon"></i>
+                                    <input type="number" id="quantidade" name="quantidade" placeholder="0" min="1" step="1" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="valor"><i class="fas fa-coins"></i> Valor Unitário (R$)</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-money-bill-wave input-icon"></i>
+                                    <input type="number" id="valor" name="valor" placeholder="0,00" min="0" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="data"><i class="fas fa-calendar-alt"></i> Data de Cadastro</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-calendar input-icon"></i>
+                                    <input type="date" id="data" name="data" required min="2024-01-01" max="2028-12-31">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-warehouse"></i> Disponível em Estoque</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="estoque-sim" name="estoque" value="sim" required checked>
+                                    <label for="estoque-sim"><i class="fas fa-check-circle"></i> Sim</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="estoque-nao" name="estoque" value="nao" required>
+                                    <label for="estoque-nao"><i class="fas fa-times-circle"></i> Não</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descricao"><i class="fas fa-align-left"></i> Descrição</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-file-alt input-icon textarea-icon"></i>
+                                <textarea id="descricao" name="descricao" rows="3" placeholder="Descreva as características do produto..." required maxlength="300"></textarea>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-group terms-group">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="termos" name="termos" required>
+                            <label for="termos"><i class="fas fa-shield-alt"></i> Aceito os Termos e Condições de uso do sistema</label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Cadastrar Produto</button>
+                        <button type="reset" class="btn btn-secondary"><i class="fas fa-undo"></i> Limpar Formulário</button>
+                    </div>
+                </form>
+            </article>
+        </section>
+
+        <!-- TABELA DE PRODUTOS -->
+        <section id="produtos">
+            <div class="section-header">
+                <h2><i class="fas fa-boxes"></i> Produtos Cadastrados</h2>
+                <p>Gerencie todos os produtos cadastrados no sistema</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-box"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statTotalProducts">0</span>
+                        <span class="stat-label">Total de Produtos</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statTotalValue">R$ 0,00</span>
+                        <span class="stat-label">Valor Total em Estoque</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-cubes"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statTotalItems">0</span>
+                        <span class="stat-label">Itens em Estoque</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-actions">
+                <div class="search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar por nome ou categoria...">
+                </div>
+                <div class="table-buttons">
+                    <button id="exportBtn" class="btn btn-secondary"><i class="fas fa-download"></i> Exportar CSV</button>
+                    <button id="clearAllBtn" class="btn btn-danger"><i class="fas fa-trash"></i> Limpar Tudo</button>
+                </div>
+            </div>
+
+            <article class="table-card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Qtd</th>
+                                <th>Valor (R$)</th>
+                                <th>Data</th>
+                                <th>Estoque</th>
+                                <th>Descrição</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody"></tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3"><strong>Total de Produtos:</strong></td>
+                                <td id="totalProducts">0</td>
+                                <td colspan="2"><strong>Valor Total em Estoque:</strong></td>
+                                <td id="totalValue" colspan="2">R$ 0,00</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td colspan="9" class="tfoot-summary">
+                                    <strong>Total de Itens em Estoque:</strong> <span id="totalItems">0</span> unidades
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>
+                Desenvolvido por: <strong>HERICK FERREIRA DA SILVA</strong> &nbsp;|&nbsp; 
+                Turma: <strong>2ºC DS</strong> &nbsp;|&nbsp; 
+                Curso: <strong>Programação Front End</strong> &nbsp;|&nbsp; 
+                Ano Letivo: <strong>2026</strong>
+            </p>
+            <p class="footer-small">© 2026 Nexlify Tech — Projeto Integrador para fins educacionais.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL DE EDIÇÃO -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Editar Produto</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label for="editNome">Nome do Produto</label>
+                    <input type="text" id="editNome" required maxlength="100">
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editCategoria">Categoria</label>
+                        <select id="editCategoria" required>
+                            <option value="Eletrônicos">Eletrônicos</option>
+                            <option value="Alimentos">Alimentos</option>
+                            <option value="Vestuário">Vestuário</option>
+                            <option value="Móveis">Móveis</option>
+                            <option value="Papelaria">Papelaria</option>
+                            <option value="Esportes">Esportes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editQuantidade">Quantidade</label>
+                        <input type="number" id="editQuantidade" min="1" required>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editValor">Valor Unitário (R$)</label>
+                        <input type="number" id="editValor" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editData">Data de Cadastro</label>
+                        <input type="date" id="editData" required min="2024-01-01" max="2028-12-31">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Disponível em Estoque</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="editEstoqueSim" name="editEstoque" value="sim">
+                            <label for="editEstoqueSim">Sim</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="editEstoqueNao" name="editEstoque" value="nao">
+                            <label for="editEstoqueNao">Não</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editDescricao">Descrição</label>
+                    <textarea id="editDescricao" rows="3" required maxlength="300"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEdit">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // ==================== FUNÇÃO DE SEGURANÇA (Escape HTML - Anti-XSS) ====================
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // ==================== DADOS ====================
+        let products = [
+            { id: 1, nome: "Notebook Dell Inspiron 15", categoria: "Eletrônicos", quantidade: 25, valor: 3499.90, data: "2026-01-12", estoque: true, descricao: "Notebook com Intel i7, 16GB RAM e SSD 512GB" },
+            { id: 2, nome: "Pacote Arroz Branco 5kg", categoria: "Alimentos", quantidade: 180, valor: 18.75, data: "2026-02-05", estoque: true, descricao: "Arroz tipo 1 premium para consumo diário" },
+            { id: 3, nome: "Camiseta Básica Algodão Premium", categoria: "Vestuário", quantidade: 95, valor: 49.90, data: "2026-03-01", estoque: true, descricao: "Camiseta unissex 100% algodão penteado" },
+            { id: 4, nome: "Cadeira de Escritório Ergonômica", categoria: "Móveis", quantidade: 12, valor: 749.00, data: "2025-11-28", estoque: true, descricao: "Cadeira com ajuste de altura e suporte lombar" },
+            { id: 5, nome: "Kit Canetas Esferográficas 50 unidades", categoria: "Papelaria", quantidade: 320, valor: 22.50, data: "2026-01-20", estoque: true, descricao: "Canetas de alta qualidade para escritório" },
+            { id: 6, nome: "Bola de Basquete Oficial Tamanho 7", categoria: "Esportes", quantidade: 40, valor: 159.90, data: "2026-02-15", estoque: false, descricao: "Bola profissional de couro sintético" },
+            { id: 7, nome: "Smartwatch Amazfit GTS 4", categoria: "Eletrônicos", quantidade: 18, valor: 899.00, data: "2026-03-10", estoque: true, descricao: "Relógio inteligente com monitoramento cardíaco" },
+            { id: 8, nome: "Azeite Extra Virgem Português 500ml", categoria: "Alimentos", quantidade: 75, valor: 32.90, data: "2026-01-08", estoque: true, descricao: "Azeite de oliva extra virgem de alta qualidade" },
+            { id: 9, nome: "Calça Jeans Slim Fit Azul Escuro", categoria: "Vestuário", quantidade: 55, valor: 129.90, data: "2026-02-22", estoque: true, descricao: "Calça jeans masculina com elastano" },
+            { id: 10, nome: "Estante de Madeira 5 Prateleiras", categoria: "Móveis", quantidade: 8, valor: 459.00, data: "2025-12-05", estoque: false, descricao: "Estante robusta em madeira maciça" }
+        ];
+
+        let filteredProducts = [...products];
+
+        function updateStats() {
+            let totalValue = 0, totalItems = 0;
+            products.forEach(p => {
+                totalValue += p.quantidade * p.valor;
+                totalItems += p.quantidade;
+            });
+            document.getElementById('statTotalProducts').textContent = products.length;
+            document.getElementById('statTotalValue').textContent = `R$ ${totalValue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+            document.getElementById('statTotalItems').textContent = totalItems;
+        }
+
+        function renderTable(filtered = null) {
+            const tbody = document.getElementById('productTableBody');
+            tbody.innerHTML = '';
+            const dataToShow = filtered || products;
+
+            let totalQtd = 0, totalValue = 0;
+
+            dataToShow.forEach((product) => {
+                const originalIndex = products.findIndex(p => p.id === product.id);
+                const formattedValue = product.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+                const formattedDate = new Date(product.data).toLocaleDateString('pt-BR');
+                const estoqueClass = product.estoque ? 'in-stock' : 'out-stock';
+                const estoqueText = product.estoque ? 'Sim' : 'Não';
+                const shortDesc = product.descricao.length > 40 ? product.descricao.substring(0, 37) + '...' : product.descricao;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>#${product.id}</strong></td>
+                    <td><strong>${escapeHTML(product.nome)}</strong></td>
+                    <td><span class="badge">${escapeHTML(product.categoria)}</span></td>
+                    <td class="text-center">${product.quantidade}</td>
+                    <td class="text-right">R$ ${formattedValue}</td>
+                    <td class="text-center">${formattedDate}</td>
+                    <td class="text-center">
+                        <span class="status-badge ${estoqueClass}">
+                            <i class="fas ${product.estoque ? 'fa-check-circle' : 'fa-times-circle'}"></i> 
+                            ${estoqueText}
+                        </span>
+                    </td>
+                    <td class="description-cell" title="${escapeHTML(product.descricao)}">${escapeHTML(shortDesc)}</td>
+                    <td class="actions-cell">
+                        <button class="btn-edit" onclick="editProduct(${originalIndex})" title="Editar"><i class="fas fa-edit"></i></button>
+                        <button class="btn-delete" onclick="deleteProduct(${originalIndex})" title="Excluir"><i class="fas fa-trash-alt"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+                totalQtd += product.quantidade;
+                totalValue += product.quantidade * product.valor;
+            });
+
+            document.getElementById('totalProducts').textContent = dataToShow.length;
+            document.getElementById('totalItems').textContent = totalQtd;
+            document.getElementById('totalValue').textContent = `R$ ${totalValue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+            updateStats();
+        }
+
+        // ==================== VALIDAÇÃO EXTRA DE SEGURANÇA ====================
+        function validateProduct(nome, quantidade, valor, data, descricao) {
+            if (!nome || nome.trim().length < 3) return "Nome do produto deve ter pelo menos 3 caracteres.";
+            if (quantidade < 1) return "Quantidade deve ser maior que zero.";
+            if (valor < 0) return "Valor não pode ser negativo.";
+            if (!data) return "Data de cadastro é obrigatória.";
+            if (!descricao || descricao.trim().length < 5) return "Descrição deve ter pelo menos 5 caracteres.";
+            return null;
+        }
+
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', () => {
+                const term = searchInput.value.toLowerCase().trim();
+                filteredProducts = term 
+                    ? products.filter(p => p.nome.toLowerCase().includes(term) || p.categoria.toLowerCase().includes(term))
+                    : [...products];
+                renderTable(filteredProducts);
+            });
+        }
+
+        function exportToCSV() {
+            if (products.length === 0) {
+                showToast('Não há produtos para exportar!', 'error');
+                return;
+            }
+            let csv = 'ID,Nome,Categoria,Quantidade,Valor,Data,Em Estoque,Descricao\n';
+            products.forEach(p => {
+                const safeNome = `"${p.nome.replace(/"/g, '""')}"`;
+                const safeDesc = `"${p.descricao.replace(/"/g, '""')}"`;
+                csv += `${p.id},${safeNome},${p.categoria},${p.quantidade},${p.valor},${p.data},${p.estoque ? 'Sim' : 'Não'},${safeDesc}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `produtos_nexlify_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+            showToast('Arquivo CSV exportado com sucesso!');
+        }
+
+        function setupClearAll() {
+            document.getElementById('clearAllBtn').addEventListener('click', () => {
+                if (confirm('Tem certeza que deseja excluir TODOS os produtos?')) {
+                    products = [];
+                    filteredProducts = [];
+                    renderTable();
+                    showToast('Todos os produtos foram removidos.', 'error');
+                }
+            });
+        }
+
+        function deleteProduct(index) {
+            if (confirm('Tem certeza que deseja excluir este produto?')) {
+                products.splice(index, 1);
+                filteredProducts = [...products];
+                renderTable(filteredProducts);
+                showToast('Produto excluído com sucesso!', 'error');
+            }
+        }
+
+        let currentEditIndex = null;
+
+        function editProduct(index) {
+            currentEditIndex = index;
+            const product = products[index];
+            document.getElementById('editId').value = product.id;
+            document.getElementById('editNome').value = product.nome;
+            document.getElementById('editCategoria').value = product.categoria;
+            document.getElementById('editQuantidade').value = product.quantidade;
+            document.getElementById('editValor').value = product.valor;
+            document.getElementById('editData').value = product.data;
+            document.getElementById('editDescricao').value = product.descricao;
+            document.querySelector(`input[name="editEstoque"][value="${product.estoque ? 'sim' : 'nao'}"]`).checked = true;
+            document.getElementById('editModal').classList.add('show');
+        }
+
+        function setupEditModal() {
+            const modal = document.getElementById('editModal');
+            const form = document.getElementById('editForm');
+
+            document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('show'));
+            document.getElementById('cancelEdit').addEventListener('click', () => modal.classList.remove('show'));
+            modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('show'); });
+
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                if (currentEditIndex === null) return;
+
+                const error = validateProduct(
+                    document.getElementById('editNome').value,
+                    parseInt(document.getElementById('editQuantidade').value),
+                    parseFloat(document.getElementById('editValor').value),
+                    document.getElementById('editData').value,
+                    document.getElementById('editDescricao').value
+                );
+                if (error) {
+                    showToast(error, 'error');
+                    return;
+                }
+
+                products[currentEditIndex] = {
+                    ...products[currentEditIndex],
+                    nome: document.getElementById('editNome').value.trim(),
+                    categoria: document.getElementById('editCategoria').value,
+                    quantidade: parseInt(document.getElementById('editQuantidade').value),
+                    valor: parseFloat(document.getElementById('editValor').value),
+                    data: document.getElementById('editData').value,
+                    estoque: document.querySelector('input[name="editEstoque"]:checked').value === 'sim',
+                    descricao: document.getElementById('editDescricao').value.trim()
+                };
+                filteredProducts = [...products];
+                renderTable(filteredProducts);
+                modal.classList.remove('show');
+                showToast('Produto atualizado com sucesso!');
+            });
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast show ${type}`;
+            setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        function initTheme() {
+            const toggle = document.getElementById('themeToggle');
+            const icon = toggle.querySelector('i');
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (saved === 'dark' || (!saved && prefersDark)) {
+                document.documentElement.classList.add('dark');
+                icon.classList.replace('fa-moon', 'fa-sun');
+            }
+
+            toggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                const isDark = document.documentElement.classList.contains('dark');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                icon.classList.toggle('fa-moon', !isDark);
+                icon.classList.toggle('fa-sun', isDark);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTable();
+            updateStats();
+            initTheme();
+            setupSearch();
+            setupEditModal();
+            setupClearAll();
+
+            const dataInput = document.getElementById('data');
+            dataInput.value = new Date().toISOString().split('T')[0];
+
+            const form = document.getElementById('productForm');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (!document.getElementById('termos').checked) {
+                    showToast('Você precisa aceitar os termos para continuar.', 'error');
+                    return;
+                }
+
+                const error = validateProduct(
+                    document.getElementById('nome').value,
+                    parseInt(document.getElementById('quantidade').value),
+                    parseFloat(document.getElementById('valor').value),
+                    document.getElementById('data').value,
+                    document.getElementById('descricao').value
+                );
+                if (error) {
+                    showToast(error, 'error');
+                    return;
+                }
+
+                const newProduct = {
+                    id: products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1,
+                    nome: document.getElementById('nome').value.trim(),
+                    categoria: document.getElementById('categoria').value,
+                    quantidade: parseInt(document.getElementById('quantidade').value),
+                    valor: parseFloat(document.getElementById('valor').value),
+                    data: document.getElementById('data').value,
+                    estoque: document.querySelector('input[name="estoque"]:checked').value === 'sim',
+                    descricao: document.getElementById('descricao').value.trim()
+                };
+
+                products.push(newProduct);
+                filteredProducts = [...products];
+                renderTable(filteredProducts);
+                form.reset();
+                dataInput.value = new Date().toISOString().split('T')[0];
+                showToast('Produto cadastrado com sucesso!');
+            });
+
+            document.getElementById('exportBtn').addEventListener('click', exportToCSV);
+        });
+    </script>
+</body>
+</html>
